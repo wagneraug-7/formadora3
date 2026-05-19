@@ -1,17 +1,26 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 3
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" class="ion-padding">
+  
+  <div class="ion-text-center ion-padding">
+    @if (!mostrarLista) {
+      <ion-button expand="block" (click)="carregarProdutos()">Mostrar Todos os Produtos</ion-button>
+    } @else {
+      <ion-button expand="block" color="danger" (click)="suprimirLista()">Suprimir Lista</ion-button>
+    }
+  </div>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+  @if (mostrarLista) {
+    <ion-list>
+      @for (produto of produtos; track produto.id) {
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>{{ produto.title }}</ion-card-title>
+            <ion-card-subtitle>ID: {{ produto.id }}</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            {{ produto.description }}
+          </ion-card-content>
+        </ion-card>
+      }
+    </ion-list>
+  }
 </ion-content>

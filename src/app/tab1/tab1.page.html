@@ -1,17 +1,21 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Tab 1
-    </ion-title>
+    <ion-title>Perfil do Aluno</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card routerDirection="forward">
+    <img src="assets/minha-foto.jpeg" alt="Foto do Aluno" style="width: 200px; height: 200px; border-radius: 0%; object-fit: cover; display: block; margin: 20px auto;" />
+    <ion-card-header>
+      <ion-card-title>Wagner Augusto da Silva Junior</ion-card-title>
+      <ion-card-subtitle>Matrícula: 25107099</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Turma:</strong> ADS0301M</p>
+      <p><strong>Unidade:</strong> BS</p>
+      <p><strong>Turno:</strong> Manhã</p>
+      <p><strong>Palavra-chave:</strong> ?</p>
+    </ion-card-content>
+  </ion-card>
 </ion-content>
